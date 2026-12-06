@@ -1,0 +1,39 @@
+# Example workflow the receiver starts after a deploy goes live.
+# Copy it into the repository named in GITHUB_REPO and change the steps.
+name: After Voroa deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      service_name:
+        description: Voroa service that was deployed
+        required: false
+      commit:
+        description: Commit that went live
+        required: false
+      dashboard_url:
+        description: Link to the service in the Voroa dashboard
+        required: false
+
+jobs:
+  after-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show what was deployed
+        run: |
+          echo "Service: ${{ inputs.service_name }}"
+          echo "Commit:  ${{ inputs.commit }}"
+          echo "Link:    ${{ inputs.dashboard_url }}"
+
+      # Example: run Checkly checks against the new version.
+      # Needs a Checkly project in this repository and two repository secrets:
+      # CHECKLY_API_KEY and CHECKLY_ACCOUNT_ID.
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 20
+      # - run: npm ci
+      # - run: npx checkly test --record
+      #   env:
+      #     CHECKLY_API_KEY: ${{ secrets.CHECKLY_API_KEY }}
+      #     CHECKLY_ACCOUNT_ID: ${{ secrets.CHECKLY_ACCOUNT_ID }}
