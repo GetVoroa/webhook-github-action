@@ -1,5 +1,5 @@
 // Checks that a request really came from Voroa (Standard Webhooks format).
-// Docs: https://getvoroa.com/docs/webhooks#verify-the-signature
+// Docs: https://getvoroa.com/docs/webhooks#validating-notifications
 import crypto from 'node:crypto';
 
 const MAX_AGE_SECONDS = 5 * 60;
