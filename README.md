@@ -24,12 +24,12 @@ commented-out Checkly step.
    want to run, and push it to the branch you will name in `GITHUB_REF`.
 2. **Create a GitHub token.** A fine-grained personal access token with access to that one repository and
    the **Actions: Read and write** permission.
-3. **Deploy this service.** Fork this repository and create a new **Web Service** from your fork in the
-   Voroa dashboard. Start command: `npm start`. Add a custom domain to it, for example
-   `hooks.example.com` (a webhook cannot point at an `onvoroa.com` address).
+3. **Deploy this service outside Voroa.** Fork this repository and deploy it on any host that serves HTTPS on
+   a public host name, with start command `npm start`. A Voroa webhook cannot call a service hosted on Voroa,
+   on its Voroa address or on a custom domain. Say it answers at `https://hooks.example.com`.
 4. **Add the webhook.** Go to **Webhooks** (sidebar, under **Integrations**), add one with the URL
    `https://hooks.example.com/webhook` and the **Deploy succeeded** event. Copy the signing secret.
-5. **Set the environment variables** below on the service and redeploy.
+5. **Set the environment variables** below on your host and restart the receiver.
 6. Deploy any service in the workspace. The workflow appears under the repository's **Actions** tab.
 
 ## Environment variables
